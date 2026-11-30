@@ -240,3 +240,9 @@ Dex also built **[RSVPay](https://github.com/Stylenexy/rsvpay)** (Amplop Balas),
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## For maintainers
+
+- Maintenance notes and instructions for AI coding agents: [AGENTS.md](AGENTS.md). Product requirements, architecture, workflow, tasks and history: [docs/](docs/).
+- MVP 1 status: Not yet (65%), checked 1 Dec 2026; the next task and the evidence are in [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
+- This README is the version submitted to the hackathon; keep edits to it small and keep every claim checkable (see [CLAIMS.md](CLAIMS.md)).
