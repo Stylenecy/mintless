@@ -48,6 +48,6 @@ try {
   console.log(`     explorer: https://testnet.nearblocks.io/address/${cfg.contract}\n`);
 } catch (e) {
   console.log(`SKIPPED | could not reach ${rpc} (${e.message.slice(0, 80)}). The local checks above still stand; run again with network.\n`);
-  process.exit(0);
+  process.exit(process.argv.includes("--strict") ? 1 : 0);
 }
 process.exit(fails ? 1 : 0);

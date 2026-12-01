@@ -38,7 +38,7 @@ The command runs:
 
 1. `npm test`: 70 checks over 500 Salt Towns and 760 mystery towns (determinism, money emerges, one rule change switches it, controls, player rules, newcomer guidance, daily islands, local rankings and the offline bundle).
 2. `npm run proof`: prints one town day by day, then the same claims measured over 500 seeds.
-3. `npm run verify:chain`: reads the live testnet contract (read-only) and checks it has zero access keys, that its rules hash equals the sha256 of the Salt Town rules in `rules/town.js`, and that its current state equals what your local engine computes for the same day. An unavailable RPC prints `SKIPPED` and exits successfully; **only three `PASS` lines verify the live chain**, so inspect the output as well as the exit code.
+3. `npm run verify:chain`: reads the live testnet contract (read-only) and checks it has zero access keys, that its rules hash equals the sha256 of the Salt Town rules in `rules/town.js`, and that its current state equals what your local engine computes for the same day. An unavailable RPC prints `SKIPPED` and exits successfully; **only three `PASS` lines verify the live chain**, so inspect the output as well as the exit code. Add `--strict` (`npm run verify:chain -- --strict`) to exit with code 1 instead of `SKIPPED`.
 
 Expected output (abridged):
 

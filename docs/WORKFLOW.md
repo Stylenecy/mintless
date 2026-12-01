@@ -103,7 +103,7 @@ Tambahan khusus projek: CI di GitHub harus hijau untuk kedua pekerjaan sebelum m
 | Gejala | Penyebab | Jalan keluar |
 |---|---|---|
 | `cargo test` atau `cargo build` gagal dengan "An Application Control policy has blocked this file (os error 4551)" | Smart App Control Windows di laptop pemilik memblokir exe hasil build (skrip build `serde_core`, `aws-lc-rs`) | Pakai CI GitHub, atau mesin lain. Di Windows lain juga set `AWS_LC_SYS_PREBUILT_NASM=1` (BUG-01) |
-| `npm run verify:chain` mencetak `SKIPPED` dan tetap keluar kode 0 | RPC tidak terjangkau; skrip sengaja tidak gagal | Hitung baris `PASS`: harus tiga. Usulan mode ketat: ITM-06 |
+| `npm run verify:chain` mencetak `SKIPPED` dan tetap keluar kode 0 | RPC tidak terjangkau; skrip sengaja tidak gagal | Hitung baris `PASS`: harus tiga. Atau pakai `npm run verify:chain -- --strict` (kode 1 bila RPC tak terjangkau, ITM-06) |
 | `curl` ke nearblocks menjawab 403 | Penjelajah blok menolak klien otomatis | Buka di browser; abaikan untuk uji skrip |
 | `/web/lab.html` di situs live 404 | Situs live menyajikan hasil bundle, bukan struktur folder | Pakai `/lab.html` di situs live; `/web/lab.html` hanya untuk `npm start` |
 | `npm` diblokir di PowerShell (`npm.ps1`) | Kebijakan eksekusi PowerShell | Pakai `npm.cmd`, atau Git Bash |

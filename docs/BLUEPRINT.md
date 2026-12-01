@@ -6,7 +6,7 @@ Diperbarui 1 Des 2026. Nomor `ITM`, `SPK`, `BUG` tidak pernah dipakai ulang; yan
 
 MVP 1: Belum (65%), dicek 1 Des 2026. 4 dari 6 fitur PASS = 66%, dibulatkan ke bawah ke kelipatan 5. G1 gagal di F-05 (Dex belum tercatat memainkan build akhir dan bilang seru) dan F-06 (juri bayangan terakhir REVISI 7,1 dari 10, belum 8,0); G2 lulus (situs 200 dan `npm run judge` hijau); G3 lulus (repo publik MIT, alat AI didaftar, README menyebut projek lain, tersubmit 15 Nov 2026).
 Produk sudah tersubmit; fitur dibekukan sejak 9 Nov 2026 (mode serah), sesudahnya hanya perbaikan kecil, terakhir 14 Nov 2026. Yang tersisa bukan fitur baru, melainkan bukti manusia (keseruan, waktu berlayar), penilaian juri ulang, dan satu lompatan teknis (kontrak `build` di chain). Daftar finalis NEAR 28 Nov 2026 tidak memuat Mintless; hasil akhir `? — tanya Dex`.
-Yang bisa langsung dikerjakan AI: ITM-06. ITM-07 butuh izin pemilik; ITM-08 dan ITM-09 butuh manusia.
+ITM-06 selesai 1 Des 2026 (tidak mengubah hitungan fitur). Tidak ada ITM yang bisa dikerjakan AI sendirian: ITM-07 butuh izin pemilik; ITM-08 dan ITM-09 butuh manusia.
 
 ## 2. Jarak ke MVP 1
 
@@ -30,12 +30,12 @@ Gerbang: G1 fitur gagal (F-05, F-06) · G2 jalan lulus · G3 syarat keras lulus
 | ITM-03 | Naskah demo dan gauntlet juri bayangan | ITM-02 | PARSIAL (video 65 detik jadi; verdict terakhir REVISI 7,1, belum LULUS) |
 | ITM-04 | Repo publik di Stylenexy | ITM-02 | SELESAI (10 Nov 2026) |
 | ITM-05 | Paket submit Mintless | ITM-03, ITM-04 | SELESAI (tersubmit 15 Nov 2026 01.03 WIB) |
-| ITM-06 | Mode ketat untuk verify-chain | - | TODO (siap dikerjakan) |
+| ITM-06 | Mode ketat untuk verify-chain | - | SELESAI (1 Des 2026; bukti di bagian ITM-06) |
 | ITM-07 | Deploy kontrak dengan build dan satu pembayaran tamu on-chain | izin pemilik, helper akun testnet pulih, BUG-01 | TODO (butuh izin) |
 | ITM-08 | Ukur waktu sampai berlayar oleh penguji manusia | tiga penguji | TODO (butuh manusia) |
 | ITM-09 | Uji keseruan Dex dan juri bayangan LULUS | Dex bermain satu musim | TODO (butuh Dex) |
 
-Urutan kerja: ITM-06 dulu (selesai tanpa siapa pun). ITM-09 menutup MVP 1 dan ITM-07 menaikkan nilai; keduanya menunggu pemilik.
+Urutan kerja: ITM-06 sudah selesai. ITM-09 menutup MVP 1 dan ITM-07 menaikkan nilai; keduanya menunggu pemilik.
 
 ### ITM-06: Mode ketat untuk verify-chain
 
@@ -61,7 +61,7 @@ Urutan kerja: ITM-06 dulu (selesai tanpa siapa pun). ITM-09 menutup MVP 1 dan IT
 - **FAIL bila:** perilaku bawaan tanpa `--strict` berubah (kode keluar bukan 0 saat RPC mati), atau `npm run judge` kini gagal saat offline.
 - **Ukuran:** ±30 menit.
 - **Dicoba sebelum ditulis (1 Des 2026):** kedua perubahan diterapkan di salinan sementara `git archive HEAD` di luar repo, dan semua perintah PASS di atas dijalankan: bawaan offline kode 0, `--strict` offline kode 1, `--strict` online tiga `PASS` kode 0, `npm test` `pass 70` `fail 0`. Tidak ada HTML hasil render yang dibaca, jadi tidak ada langkah build atau curl lokal. Tidak ada teks yang menggeser hitungan.
-- **Bukti (diisi saat selesai):** -
+- **Bukti (1 Des 2026):** semua enam kriteria PASS. RPC mati tanpa `--strict`: `SKIPPED`, `kode=0`. RPC mati dengan `--strict`: `SKIPPED`, `kode=1`. `node scripts/verify-chain.js --strict | grep -c '^PASS'` = 3 (kode 0); `npm run verify:chain -- --strict | grep -c '^PASS'` = 3. `grep -c -- "--strict"`: `scripts/verify-chain.js:1`, `README.md:1`. `npm test`: `pass 70`, `fail 0`. Tambahan: `npm run judge` online kode 0 dengan tiga `PASS`; `NEAR_RPC=http://127.0.0.1:9 npm run judge` tetap kode 0; `npm run bundle` menulis 989 KB dan 51 KB.
 
 ### ITM-07: Deploy kontrak dengan build dan satu pembayaran tamu on-chain
 

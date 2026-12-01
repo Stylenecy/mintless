@@ -16,7 +16,7 @@ Status: MVP 1: Belum (65%), dicek 1 Des 2026. 4 dari 6 fitur PASS; sisanya uji k
 5. `docs/WORKFLOW.md`: sebelum menjalankan, menguji, commit
 6. `docs/PROSES-BISNIS.md`, `docs/RIWAYAT.md`, `docs/KARYA.md`, `CLAIMS.md`: bila perlu konteks
 
-**Tugas berikutnya:** ITM-06 Mode ketat untuk verify-chain (`docs/BLUEPRINT.md` bagian 3). ITM-07 sampai ITM-09 butuh izin pemilik atau manusia.
+**Tugas berikutnya:** tidak ada yang bisa dikerjakan AI sendirian. ITM-06 (`--strict` untuk verify-chain) selesai 1 Des 2026. ITM-07 sampai ITM-09 butuh izin pemilik atau manusia (`docs/BLUEPRINT.md` bagian 3).
 
 ## 3. Perintah persis
 
